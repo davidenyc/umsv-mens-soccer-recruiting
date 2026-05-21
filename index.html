@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Become a Dolphin — UMSV Men's Soccer Recruiting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #003057;
+    --navy-dark: #001a33;
+    --navy-deeper: #00102a;
+    --river: #0b5f7e;
+    --gold: #FFB81C;
+    --gold-bright: #FFC940;
+    --cream: #f2eee4;
+    --paper: #fbf7ee;
+    --white: #ffffff;
+    --gray: #8a96a3;
+    --text-dark: #0c1623;
+    --shadow-lg: 0 25px 60px rgba(0, 16, 42, 0.35);
+    --shadow-md: 0 10px 30px rgba(0, 16, 42, 0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-dark);
+    background:
+      linear-gradient(90deg, rgba(0,48,87,0.035) 1px, transparent 1px) 0 0 / 42px 42px,
+      linear-gradient(180deg, var(--paper), var(--cream));
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  h1, h2, h3, .display { font-family: 'Anton', 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: 0.01em; text-transform: uppercase; line-height: 0.95; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ===== NAVIGATION ===== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 14px 28px; display: flex; align-items: center; justify-content: space-between;
+    background: rgba(0, 16, 42, 0.0);
+    backdrop-filter: blur(0px);
+    transition: all 0.4s ease;
+  }
+  .nav.scrolled { background: rgba(0, 16, 42, 0.94); backdrop-filter: blur(14px); padding: 8px 28px; box-shadow: 0 4px 24px rgba(0,0,0,0.25); }
+  .nav-logo { display: flex; align-items: center; gap: 12px; color: white; font-family: 'Anton'; font-size: 1.2rem; letter-spacing: 0.08em; }
+  .nav-logo img { height: 44px; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4)); }
+  .nav-links { display: flex; gap: 10px; align-items: center; }
+  .nav-item { position: relative; }
+  .nav-links a, .nav-trigger { color: rgba(255,255,255,0.9); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; position: relative; padding: 12px 10px; }
+  .nav-trigger { display: inline-flex; align-items: center; gap: 6px; cursor: default; }
+  .nav-links a:hover { color: var(--gold); }
+  .mega-menu {
+    position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, 10px);
+    width: min(760px, calc(100vw - 40px)); background: rgba(0, 18, 42, 0.98);
+    border: 1px solid rgba(255,184,28,0.28); box-shadow: var(--shadow-lg);
+    padding: 18px; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+  }
+  .nav-item:hover .mega-menu, .nav-item:focus-within .mega-menu { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+  .mega-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 14px; }
+  .mega-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 14px; min-height: 120px; }
+  .mega-card strong { display: block; color: var(--gold); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px; }
+  .mega-card p { color: rgba(255,255,255,0.74); font-size: 0.82rem; line-height: 1.45; margin-bottom: 10px; }
+  .mega-card a { display: block; padding: 4px 0; color: white; font-size: 0.78rem; letter-spacing: 0.04em; }
+  .nav-cta {
+    background: var(--gold); color: var(--navy-dark) !important;
+    padding: 11px 22px; border-radius: 999px; font-weight: 800;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,184,28,0.4); }
+  .menu-toggle { display: none; background: none; border: 1px solid rgba(255,255,255,0.3); color: white; cursor: pointer; padding: 8px 10px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.68rem; }
+  @media (max-width: 1000px) {
+    .nav-links { display: none; }
+    .mega-menu { display: none; }
+    .menu-toggle { display: block; }
+    .nav { padding: 14px 18px; }
+    .nav-links.open {
+      display: flex; position: absolute; top: 100%; left: 12px; right: 12px;
+      background: rgba(0,16,42,0.98); flex-direction: column; align-items: stretch;
+      padding: 12px; border: 1px solid rgba(255,184,28,0.28); max-height: calc(100vh - 90px);
+      overflow: auto; box-shadow: var(--shadow-lg);
+    }
+    .nav-links.open a, .nav-links.open .nav-trigger { display: block; padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; color: white; text-align: left;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(0,16,42,0.95) 0%, rgba(0,16,42,0.72) 44%, rgba(0,16,42,0.42) 100%),
+      linear-gradient(180deg, transparent 45%, rgba(0,16,42,0.92) 100%),
+      url('https://umsvathletics.com/images/2025/10/29/DSC00034__1_.JPG') center/cover;
+    transform: scale(1.05);
+    animation: kenburns 20s ease-out infinite alternate;
+  }
+  @keyframes kenburns { from { transform: scale(1.05); } to { transform: scale(1.15); } }
+  .hero-content { position: relative; z-index: 2; max-width: 1280px; width: 100%; padding: 120px 40px 80px; display: grid; grid-template-columns: minmax(0, 820px); gap: 50px; align-items: end; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center;
+    background: rgba(255, 184, 28, 0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 8px 20px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em;
+    margin-bottom: 28px; text-transform: uppercase;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 9vw, 8rem); line-height: 0.88;
+    background: linear-gradient(180deg, #fff 40%, var(--gold) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 24px; text-shadow: 0 10px 60px rgba(0,0,0,0.6);
+    animation: fadeUp 1s ease 0.3s both;
+  }
+  .hero p.tagline {
+    font-size: clamp(1rem, 1.6vw, 1.35rem); max-width: 720px; margin: 0 0 34px;
+    color: rgba(255,255,255,0.92); font-weight: 300;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+  .hero-ctas { display: flex; gap: 14px; justify-content: flex-start; flex-wrap: wrap; animation: fadeUp 1s ease 0.7s both; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px;
+    border-radius: 3px; font-weight: 800; font-size: 0.88rem; letter-spacing: 0.08em;
+    text-transform: uppercase; cursor: pointer; transition: all 0.3s ease;
+    border: none; font-family: 'Inter', sans-serif;
+  }
+  .btn-primary { background: var(--gold); color: var(--navy-dark); box-shadow: 0 10px 30px rgba(255,184,28,0.35); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255,184,28,0.5); background: var(--gold-bright); }
+  .btn-secondary { background: rgba(255,255,255,0.1); color: white; border: 2px solid rgba(255,255,255,0.4); backdrop-filter: blur(10px); }
+  .btn-secondary:hover { background: white; color: var(--navy-dark); border-color: white; }
+  .btn-arrow { transition: transform 0.3s; }
+  .btn:hover .btn-arrow { transform: translateX(4px); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 900px) { .hero { text-align: center; min-height: 86vh; } .hero-content { grid-template-columns: 1fr; padding: 100px 22px 58px; } .hero-ctas { justify-content: center; } .hero p.tagline { margin-left: auto; margin-right: auto; } }
+
+  .scroll-hint {
+    position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.7);
+    font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -8px); } }
+  .scroll-hint::after { content: ''; display: block; width: 1px; height: 30px; background: var(--gold); margin: 8px auto 0; }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    background: var(--navy); color: white; padding: 70px 40px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 30px;
+    position: relative; overflow: hidden;
+  }
+  .stats-bar::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(255,184,28,0.08), transparent 60%);
+  }
+  .stat { text-align: center; position: relative; z-index: 2; }
+  .stat-num {
+    font-family: 'Anton'; font-size: clamp(2.5rem, 5vw, 4.5rem);
+    background: linear-gradient(180deg, var(--gold) 0%, #fff 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-top: 8px; font-weight: 600; }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 76px 40px; position: relative; }
+  .container { max-width: 1280px; margin: 0 auto; }
+  .section-eyebrow {
+    display: inline-block; color: var(--gold); font-size: 0.8rem; letter-spacing: 0.3em;
+    text-transform: uppercase; font-weight: 700; margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(2.5rem, 5.5vw, 5rem); color: var(--navy); margin-bottom: 24px; max-width: 900px;
+  }
+  .section-title .accent { color: var(--gold); }
+  .section-intro { font-size: 1.05rem; color: #4a5568; max-width: 720px; margin-bottom: 38px; }
+  @media (max-width: 1000px) {
+    section { padding: 56px 22px; }
+    .section-title { font-size: clamp(2.1rem, 13vw, 3.4rem); margin-bottom: 16px; }
+    .section-intro { font-size: 0.98rem; margin-bottom: 28px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 18px; padding: 42px 22px !important; }
+    .stat-num { font-size: 2.5rem; }
+    .stat-label { font-size: 0.66rem; letter-spacing: 0.14em; }
+  }
+
+  /* ===== CHAMPIONSHIP / RECENT NEWS BANNER ===== */
+  .championship {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: white; padding: 68px 40px; position: relative; overflow: hidden;
+  }
+  .championship::before {
+    content: 'CHAMPIONS'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-family: 'Anton'; font-size: 30vw; color: rgba(255,184,28,0.05); white-space: nowrap; pointer-events: none;
+  }
+  .championship-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 2; }
+  .championship-text h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 16px; }
+  .championship-text h2 .gold-text { color: var(--gold); }
+  .trophy-card {
+    background: rgba(255,184,28,0.08); border: 1px solid rgba(255,184,28,0.3);
+    padding: 32px; border-radius: 16px; backdrop-filter: blur(10px);
+  }
+  .trophy-card h3 { color: var(--gold); font-size: 1.5rem; margin-bottom: 12px; }
+  .trophy-card .record { font-family: 'Anton'; font-size: 3rem; color: white; }
+  .trophy-card .desc { font-size: 0.95rem; color: rgba(255,255,255,0.8); margin-top: 8px; }
+  @media (max-width: 800px) { .championship-grid { grid-template-columns: 1fr; } }
+
+  /* ===== FACILITIES ===== */
+  .facilities { background: var(--cream); }
+  .facility-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .facility-card {
+    position: relative; aspect-ratio: 4/5; border-radius: 6px; overflow: hidden;
+    cursor: pointer; box-shadow: var(--shadow-md); transition: transform 0.5s, box-shadow 0.5s;
+  }
+  .facility-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+  .facility-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s; }
+  .facility-card:hover img { transform: scale(1.08); }
+  .facility-overlay {
+    position: absolute; inset: 0; padding: 32px;
+    background: linear-gradient(180deg, transparent 30%, rgba(0,16,42,0.95) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end; color: white;
+  }
+  .facility-tag { font-size: 0.7rem; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 8px; font-weight: 700; text-transform: uppercase; }
+  .facility-title { font-family: 'Anton'; font-size: 1.8rem; margin-bottom: 12px; line-height: 1; }
+  .facility-desc { font-size: 0.92rem; color: rgba(255,255,255,0.85); }
+  .facility-link { display: inline-block; margin-top: 12px; color: var(--gold); font-size: 0.72rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; }
+  .facility-card.large { grid-column: span 2; aspect-ratio: 16/10; }
+  @media (max-width: 800px) { .facility-card.large { grid-column: span 1; aspect-ratio: 4/5; } }
+  @media (max-width: 1000px) {
+    .facility-grid { gap: 14px; }
+    .facility-card, .facility-card.large { aspect-ratio: auto; min-height: 300px; border-radius: 12px; }
+    .facility-card:nth-child(n+4) { display: none; }
+    .facility-overlay { padding: 20px; }
+    .facility-desc { font-size: 0.82rem; }
+  }
+
+  /* ===== COACHES ===== */
+  .coaches { background: var(--white); }
+  .coach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+  .coach-card {
+    background: var(--paper); border-radius: 6px; overflow: hidden; border: 1px solid rgba(0,48,87,0.12);
+    transition: transform 0.3s, box-shadow 0.3s; position: relative;
+  }
+  .coach-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+  .coach-photo {
+    height: 320px; background: #dfe6ee;
+    display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+  }
+  .coach-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; transition: transform 0.6s; background: #dfe6ee; }
+  .coach-photo.staff-action img { object-fit: cover; object-position: center; filter: saturate(0.95) contrast(1.04); }
+  .coach-photo.official-missing::after {
+    content: 'Role image'; position: absolute; top: 14px; left: 14px; background: rgba(0,16,42,0.82);
+    color: var(--gold); border: 1px solid rgba(255,184,28,0.5); padding: 4px 8px;
+    font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800;
+  }
+  .coach-card:hover .coach-photo img { transform: scale(1.06); }
+  .coach-initials {
+    font-family: 'Anton'; font-size: 6rem; color: var(--gold); opacity: 0.95;
+    text-shadow: 0 8px 30px rgba(0,0,0,0.4); z-index: 2;
+  }
+  .coach-photo.no-photo::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,184,28,0.2), transparent 60%);
+  }
+  .coach-photo.no-photo::after {
+    content: ''; position: absolute; bottom: -30%; right: -20%; width: 200px; height: 200px;
+    background: rgba(255,184,28,0.08); border-radius: 50%;
+  }
+  .coach-info { padding: 24px 24px 28px; }
+  .coach-role { font-size: 0.75rem; letter-spacing: 0.25em; color: var(--gold); font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+  .coach-name { font-family: 'Anton'; font-size: 1.6rem; color: var(--navy); margin-bottom: 12px; }
+  .coach-bio { font-size: 0.9rem; color: #4a5568; margin-bottom: 16px; }
+  .coach-contact { display: flex; gap: 12px; flex-wrap: wrap; }
+  .coach-contact a {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+    background: var(--navy); color: white; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+    transition: background 0.2s;
+  }
+  .coach-proof {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(0,48,87,0.12);
+    font-size: 0.78rem; color: #5d6875; line-height: 1.45;
+  }
+  .coach-contact a:hover { background: var(--gold); color: var(--navy-dark); }
+
+  .head-coach-feature {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: white; border-radius: 24px; overflow: hidden; margin-bottom: 60px;
+    display: grid; grid-template-columns: 1fr 1.4fr; min-height: 460px;
+  }
+  .head-coach-img {
+    position: relative; background: #dfe6ee;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .head-coach-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; background: #dfe6ee; }
+  .head-coach-img .big-initials { font-family: 'Anton'; font-size: 12rem; color: var(--gold); opacity: 0.85; }
+  .head-coach-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,184,28,0.15), transparent 60%);
+  }
+  .head-coach-content { padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; }
+  .head-coach-badge {
+    display: inline-block; background: var(--gold); color: var(--navy-dark);
+    padding: 6px 14px; border-radius: 999px; font-size: 0.7rem; font-weight: 800;
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 20px; width: fit-content;
+  }
+  .head-coach-content h3 { font-family: 'Anton'; font-size: clamp(2.4rem, 4vw, 4rem); margin-bottom: 8px; color: white; }
+  .head-coach-title { color: var(--gold); font-size: 1rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 24px; font-weight: 600; }
+  .head-coach-bio { color: rgba(255,255,255,0.9); font-size: 1rem; line-height: 1.7; margin-bottom: 24px; }
+  .head-coach-creds { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .head-coach-creds span {
+    background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 999px;
+    font-size: 0.8rem; border: 1px solid rgba(255,255,255,0.15);
+  }
+  @media (max-width: 1000px) { .head-coach-feature { grid-template-columns: 1fr; } .head-coach-img { min-height: 0; height: 420px; } .head-coach-content { padding: 36px 28px; } }
+  @media (max-width: 1000px) {
+    .head-coach-feature { border-radius: 14px; margin-bottom: 30px; }
+    .head-coach-img { height: 390px; }
+    .head-coach-content { padding: 26px 20px; }
+    .head-coach-bio { font-size: 0.92rem; line-height: 1.55; }
+    .coach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .coach-photo { height: 190px; }
+    .coach-info { padding: 14px; }
+    .coach-role { font-size: 0.6rem; letter-spacing: 0.12em; }
+    .coach-name { font-size: 1.12rem; }
+    .coach-bio, .coach-proof { display: none; }
+    .coach-contact a { padding: 6px 10px; font-size: 0.68rem; }
+  }
+
+  /* ===== TIMELINE / HISTORY ===== */
+  .history {
+    background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy) 100%);
+    color: white;
+  }
+  .timeline { position: relative; max-width: 900px; margin: 0 auto; padding: 40px 0; }
+  .timeline::before {
+    content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, transparent, var(--gold) 10%, var(--gold) 90%, transparent);
+    transform: translateX(-50%);
+  }
+  .timeline-item {
+    position: relative; padding: 30px 0; display: grid; grid-template-columns: 1fr 80px 1fr; align-items: center;
+  }
+  .timeline-dot {
+    width: 20px; height: 20px; background: var(--gold); border-radius: 50%; margin: 0 auto;
+    box-shadow: 0 0 0 6px rgba(255,184,28,0.2), 0 0 30px var(--gold);
+    z-index: 2;
+  }
+  .timeline-content {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,184,28,0.2); border-radius: 12px;
+    padding: 24px 28px; backdrop-filter: blur(10px);
+  }
+  .timeline-year { font-family: 'Anton'; font-size: 2rem; color: var(--gold); line-height: 1; }
+  .timeline-title { font-weight: 700; font-size: 1.1rem; margin: 6px 0 8px; color: white; }
+  .timeline-desc { font-size: 0.9rem; color: rgba(255,255,255,0.75); }
+  .timeline-item.right .timeline-content { grid-column: 3; }
+  .timeline-item.left .timeline-content { grid-column: 1; text-align: right; }
+  @media (max-width: 700px) {
+    .timeline::before { left: 20px; }
+    .timeline-item { grid-template-columns: 50px 1fr; gap: 16px; }
+    .timeline-dot { margin: 0; }
+    .timeline-item.right .timeline-content,
+    .timeline-item.left .timeline-content { grid-column: 2; text-align: left; }
+  }
+
+  /* ===== ROSTER ===== */
+  .roster { background: var(--cream); }
+  .roster-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+  .filter-btn {
+    padding: 10px 20px; border-radius: 999px; background: white; border: 2px solid var(--navy);
+    color: var(--navy); font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn:hover { background: var(--navy); color: white; }
+  .filter-btn.active { background: var(--navy); color: white; }
+  .roster-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px;
+  }
+  .player-card {
+    background: white; border-radius: 6px; padding: 0; transition: all 0.3s;
+    border: 2px solid transparent; position: relative; overflow: hidden;
+  }
+  .player-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .player-photo { aspect-ratio: 1/1; background: var(--navy); overflow: hidden; }
+  .player-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.5s; }
+  .player-card:hover .player-photo img { transform: scale(1.06); }
+  .player-body { padding: 16px; }
+  .player-num { font-family: 'Anton'; font-size: 2.6rem; color: var(--navy); line-height: 1; position: relative; z-index: 2; }
+  .player-name { font-weight: 800; font-size: 1rem; color: var(--text-dark); margin-top: 4px; }
+  .player-meta { font-size: 0.78rem; color: var(--gray); margin-top: 4px; }
+  .player-pos {
+    display: inline-block; background: var(--navy); color: white; padding: 2px 8px;
+    border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-top: 8px; letter-spacing: 0.1em;
+  }
+  .player-pos.GK { background: #d97706; }
+  .player-pos.D { background: #1e40af; }
+  .player-pos.M { background: var(--navy); }
+  .player-pos.F { background: #b91c1c; }
+  .player-pos.MF, .player-pos.FM, .player-pos.DM { background: #6b21a8; }
+
+  /* ===== QUICK PATHS ===== */
+  .quick-paths { background: var(--paper); padding: 80px 40px; }
+  .path-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .path-card { background: white; border: 1px solid rgba(0,48,87,0.12); padding: 22px; min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s; }
+  .path-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+  .path-card small { color: var(--gold); font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; }
+  .path-card h3 { color: var(--navy); font-size: 1.55rem; margin: 14px 0 10px; }
+  .path-card p { color: #4a5568; font-size: 0.9rem; }
+  .path-card span { color: var(--navy); font-weight: 900; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 16px; }
+  @media (max-width: 900px) { .path-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .path-grid { grid-template-columns: 1fr; } .quick-paths { padding: 56px 22px; } }
+
+  /* ===== RECRUITING TIMELINE ===== */
+  .recruiting-timeline { background: white; }
+  .rt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .rt-step {
+    background: var(--cream); border-radius: 16px; padding: 28px; position: relative; transition: transform 0.3s;
+    border-top: 4px solid var(--gold);
+  }
+  .rt-step.camp-step {
+    background-image: linear-gradient(rgba(242,238,228,0.86), rgba(242,238,228,0.94)), url('assets/instagram/summer-id-camp.jpg');
+    background-size: cover; background-position: center;
+  }
+  .rt-step:hover { transform: translateY(-6px); }
+  .rt-num {
+    font-family: 'Anton'; font-size: 3rem; color: var(--navy); line-height: 1; margin-bottom: 12px;
+  }
+  .rt-step h4 { font-size: 1.1rem; color: var(--navy); margin-bottom: 8px; font-weight: 800; }
+  .rt-step p { font-size: 0.9rem; color: #4a5568; }
+  .rt-step .month {
+    display: inline-block; background: var(--navy); color: var(--gold); padding: 4px 10px;
+    border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; margin-bottom: 12px;
+  }
+
+  /* ===== MEDIA / VIDEO ===== */
+  .media-section {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deeper) 100%);
+    color: white;
+  }
+  .media-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; }
+  .video-card {
+    background: rgba(0,0,0,0.4); border-radius: 16px; overflow: hidden; position: relative;
+    aspect-ratio: 16/9; cursor: pointer; border: 1px solid rgba(255,184,28,0.2);
+  }
+  .video-card.small { aspect-ratio: 4/3; }
+  .video-thumb { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .video-thumb.staff-feed { background-position: center 30%; }
+  .video-overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 28px; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.85) 100%);
+  }
+  .video-card:hover .play-btn { transform: scale(1.1); background: var(--gold); }
+  .play-btn {
+    width: 70px; height: 70px; border-radius: 50%; background: rgba(255,184,28,0.95);
+    display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+    align-self: center; margin: auto; color: var(--navy-dark);
+  }
+  .video-card.small .play-btn { width: 50px; height: 50px; }
+  .video-meta { color: white; }
+  .video-meta .tag { font-size: 0.7rem; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; font-weight: 700; }
+  .video-meta h4 { font-family: 'Inter'; font-size: 1.2rem; margin-top: 6px; font-weight: 700; }
+  .video-grid-small { display: grid; grid-template-rows: 1fr 1fr; gap: 28px; }
+  @media (max-width: 800px) { .media-grid { grid-template-columns: 1fr; } }
+
+  /* ===== ACADEMICS / CAMPUS LIFE ===== */
+  .academics { background: var(--cream); }
+  .academics-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+  .acad-features { display: grid; gap: 20px; margin-top: 32px; }
+  .acad-item {
+    background: white; padding: 24px; border-radius: 12px; border-left: 4px solid var(--gold);
+    display: flex; gap: 20px; align-items: flex-start; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .acad-item:hover { transform: translateX(6px); box-shadow: var(--shadow-md); }
+  .acad-icon {
+    width: 56px; height: 48px; background: var(--navy); color: var(--gold); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Anton'; font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
+  .acad-item h4 { font-size: 1.05rem; color: var(--navy); margin-bottom: 6px; font-weight: 800; }
+  .acad-item p { font-size: 0.9rem; color: #4a5568; }
+  .campus-img {
+    border-radius: 20px; aspect-ratio: 4/5; overflow: hidden; box-shadow: var(--shadow-lg);
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    background-image: linear-gradient(rgba(0,16,42,0.18), rgba(0,16,42,0.62)),url('assets/instagram/recruit-showcase.jpg');
+    background-size: cover; background-position: center; position: relative;
+  }
+  .campus-img-content {
+    position: absolute; bottom: 32px; left: 32px; right: 32px; color: white;
+  }
+  .campus-img-content h3 { font-family: 'Anton'; font-size: 2rem; line-height: 1; margin-bottom: 8px; }
+  .campus-img-content p { font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+  @media (max-width: 800px) { .academics-grid { grid-template-columns: 1fr; } }
+
+  /* ===== BIG CTA ===== */
+  .big-cta {
+    background: linear-gradient(135deg, var(--gold) 0%, #FF8E00 100%);
+    color: var(--navy-dark); text-align: center; padding: 120px 40px; position: relative; overflow: hidden;
+  }
+  .big-cta::before {
+    content: 'JOIN US'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-family: 'Anton'; font-size: 25vw; color: rgba(0,16,42,0.05); white-space: nowrap; pointer-events: none;
+  }
+  .big-cta-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+  .big-cta h2 { font-size: clamp(2.5rem, 7vw, 6rem); margin-bottom: 20px; color: var(--navy-dark); }
+  .big-cta p { font-size: 1.15rem; margin-bottom: 36px; max-width: 660px; margin-left: auto; margin-right: auto; }
+  .big-cta .btn-primary { background: var(--navy); color: white; font-size: 1.1rem; padding: 20px 40px; box-shadow: var(--shadow-lg); }
+  .big-cta .btn-primary:hover { background: var(--navy-dark); }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--navy-deeper); color: white; padding: 70px 40px 30px; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; max-width: 1280px; margin: 0 auto;
+  }
+  .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+  .footer-brand img {
+    width: 210px; height: auto; max-height: 64px; object-fit: contain; object-position: left center;
+    filter: brightness(1.16); align-self: flex-start;
+  }
+  .footer-brand p { color: rgba(255,255,255,0.7); font-size: 0.9rem; max-width: 320px; }
+  .footer-col h5 {
+    font-size: 0.85rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase;
+    margin-bottom: 16px; font-weight: 700; font-family: 'Inter';
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { color: rgba(255,255,255,0.75); font-size: 0.9rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-socials { display: flex; gap: 12px; margin-top: 12px; }
+  .footer-socials a {
+    width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .footer-socials a:hover { background: var(--gold); color: var(--navy-dark); }
+  .footer-bottom {
+    max-width: 1280px; margin: 50px auto 0; padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between;
+    color: rgba(255,255,255,0.5); font-size: 0.8rem; flex-wrap: wrap; gap: 12px;
+  }
+  @media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr; gap: 36px; } .footer-brand img { width: 176px; max-height: 54px; } }
+
+  /* ===== FLOATING CTA ===== */
+  .floating-cta {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: var(--gold); color: var(--navy-dark); padding: 16px 24px; border-radius: 999px;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem;
+    box-shadow: 0 10px 30px rgba(0,16,42,0.3); transition: all 0.3s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .floating-cta:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,16,42,0.4); }
+  .floating-cta .dot { display: none; }
+  @media (max-width: 600px) { .floating-cta { padding: 12px 18px; font-size: 0.75rem; bottom: 16px; right: 16px; } }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== HONORS GRID ===== */
+  .honors { background: white; }
+  .honors-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 42px;
+    border-top: 2px solid rgba(0,48,87,0.14); margin-top: 18px;
+  }
+  .honor-card {
+    background: transparent; padding: 22px 0; border-radius: 0; position: relative; transition: color 0.2s;
+    border-bottom: 1px solid rgba(0,48,87,0.14);
+  }
+  .honor-card:hover h4 { color: var(--gold-dark); }
+  .honor-icon { display: none; }
+  .honor-card h4 { font-size: 1.05rem; color: var(--navy); margin-bottom: 6px; font-weight: 900; }
+  .honor-card p { font-size: 0.9rem; color: #4a5568; }
+  @media (max-width: 1000px) { .honors-grid { grid-template-columns: 1fr; gap: 0; } .honor-card { padding: 18px 0; } }
+  .roster-note { color: #4a5568; font-size: 0.92rem; margin: -14px 0 24px; }
+  @media (max-width: 1000px) {
+    .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .player-body { padding: 12px; }
+    .player-num { font-size: 1.9rem; }
+    .player-name { font-size: 0.88rem; }
+    .player-meta { font-size: 0.7rem; }
+    .roster-filters { gap: 8px; margin-bottom: 22px; }
+    .filter-btn { padding: 8px 12px; font-size: 0.72rem; }
+    .acad-features .acad-item:nth-child(n+3) { display: none; }
+    .rt-step { padding: 20px; }
+    .rt-num { font-size: 2.3rem; }
+    .rt-step:nth-child(n+4) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">
+    <img src="https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/cmsvathletics.com/images/responsive/umsv_logo.png" alt="UMSV Dolphins" onerror="this.style.display='none'" />
+    <span>Dolphins Men's Soccer</span>
+  </div>
+  <div class="nav-links">
+    <div class="nav-item">
+      <a class="nav-trigger" href="#program">Program</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div class="mega-card">
+            <strong>2025 Snapshot</strong>
+            <p>14-1-2 overall, 13-0-2 in the Skyline regular season, and the first regular-season title in program history.</p>
+            <a href="#program">Historic season</a>
+            <a href="#program">Historic season</a>
+          </div>
+          <div class="mega-card">
+            <strong>Player Fit</strong>
+            <p>Global roster, NYC location, D-III academic model, and a staff built around development.</p>
+            <a href="#why">Why UMSV</a>
+            <a href="#roster">Meet the roster</a>
+          </div>
+          <div class="mega-card">
+            <strong>Watch Proof</strong>
+            <p>Go straight to match streams, recaps, and the official men's soccer social feed.</p>
+            <a href="https://umsvathletics.com/sports/2021/9/7/cmsv-athletics-live-stream?path=ac" target="_blank">Men's Soccer Stream</a>
+            <a href="https://www.instagram.com/umsv.msoccer/" target="_blank">@umsv.msoccer</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="#facilities">Facilities</a>
+    <a href="#coaches">Coaches</a>
+    <a href="#media">Media</a>
+    <div class="nav-item">
+      <a class="nav-trigger" href="#recruiting">Recruiting</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div class="mega-card">
+            <strong>Take Action</strong>
+            <p>Submit your profile, send film, and get in front of the staff at camp or on a visit.</p>
+            <a href="https://www.frontrush.com/FR_Web_App/Player/PlayerSubmit.aspx?sid=MjA4MTY=-cSfZo1zpIoU=&ptype=recruit" target="_blank">Recruit form</a>
+            <a href="https://www.dolphinssoccercamps.com/" target="_blank">Dolphins Soccer Camps</a>
+          </div>
+          <div class="mega-card">
+            <strong>Plan The Visit</strong>
+            <p>See the Hudson River field, Sharp Center, admissions office, and Riverdale campus in one trip.</p>
+            <a href="https://umsvathletics.com/sports/2025/4/15/map-and-directions.aspx" target="_blank">Directions</a>
+            <a href="https://mountsaintvincent.edu/" target="_blank">Admissions</a>
+          </div>
+          <div class="mega-card">
+            <strong>Official Pages</strong>
+            <p>Use the source pages for schedules, stats, roster, staff bios, and archived recaps.</p>
+            <a href="https://umsvathletics.com/sports/mens-soccer/schedule" target="_blank">Schedule</a>
+            <a href="https://umsvathletics.com/sports/mens-soccer/stats" target="_blank">Statistics</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="#roster">Roster</a>
+    <a class="nav-cta" href="https://www.frontrush.com/FR_Web_App/Player/PlayerSubmit.aspx?sid=MjA4MTY=-cSfZo1zpIoU=&ptype=recruit" target="_blank">Recruit Me</a>
+  </div>
+  <button class="menu-toggle" aria-label="Menu">Menu</button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">2025 Skyline Regular Season Champions</div>
+      <h1>BECOME A<br/>DOLPHIN.</h1>
+      <p class="tagline">Join a Skyline championship program in New York City, train on a Hudson River home field, and work with a staff that evaluates prospects through film, academics, fit, and long-term player development.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://www.frontrush.com/FR_Web_App/Player/PlayerSubmit.aspx?sid=MjA4MTY=-cSfZo1zpIoU=&ptype=recruit" target="_blank">
+          Start Recruiting Form <span class="btn-arrow">></span>
+        </a>
+        <a class="btn btn-secondary" href="#coaches">
+          Meet the Staff
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<!-- ===== STATS BAR ===== -->
+<section class="stats-bar" style="padding:70px 40px;">
+  <div class="stat reveal">
+    <div class="stat-num" data-target="14">0</div>
+    <div class="stat-label">2025 Wins</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num" data-target="1">0</div>
+    <div class="stat-label">2025 Losses</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num" data-target="32">0</div>
+    <div class="stat-label">Roster Players</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num" data-target="9">0</div>
+    <div class="stat-label">Countries Represented</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num" data-target="8">0</div>
+    <div class="stat-label">Coaching Staff</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num" data-target="2">0</div>
+    <div class="stat-label">Skyline Titles</div>
+  </div>
+</section>
+
+<!-- ===== CHAMPIONSHIP BANNER ===== -->
+<section class="championship" id="program">
+  <div class="container championship-grid">
+    <div class="championship-text reveal">
+      <div class="section-eyebrow" style="color: var(--gold);">Best Season In Program History</div>
+      <h2>A <span class="gold-text">Historic</span> 2025 Campaign.</h2>
+      <p style="color: rgba(255,255,255,0.85); font-size: 1.1rem; margin-top: 16px;">Under first-year head coach Max Watson, the Dolphins went 14-1-2 overall and 13-0-2 in Skyline regular-season play, winning the program's first Skyline regular-season championship. The season also produced a Skyline final appearance and six All-Skyline selections, including Defender of the Year and Coach of the Year honors.</p>
+    </div>
+    <div class="reveal" style="display: grid; gap: 20px;">
+      <div class="trophy-card">
+        <h3>2025 Skyline Regular Season</h3>
+        <div class="record">13–0–2</div>
+        <p class="desc">Undefeated in conference play. Overall record: 14-1-2.</p>
+      </div>
+      <div class="trophy-card">
+        <h3>Conference Hardware</h3>
+        <div class="record" style="font-size: 1.6rem;">6 All-Skyline Selections</div>
+        <p class="desc">Defender of the Year: Trevor Pegg · Coach of the Year: Max Watson</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HONORS / WHY US ===== -->
+<section class="honors" id="why">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Why UMSV Men's Soccer</div>
+      <h2 class="section-title">Built for <span class="accent">student-athletes</span> who want it all.</h2>
+      <p class="section-intro">This is a Division III recruiting fit for players who want a championship standard, a true New York City college experience, and a staff that cares about film, academics, character, and role clarity before you arrive.</p>
+    </div>
+    <div class="honors-grid">
+      <div class="honor-card reveal">
+        <span class="honor-icon">01</span>
+        <h4>Conference Champions</h4>
+        <p>2025 Skyline regular-season champions and 2021 Skyline tournament champions. The program has proven it can win now.</p>
+      </div>
+      <div class="honor-card reveal">
+        <span class="honor-icon">NYC</span>
+        <h4>NYC, Right Here</h4>
+        <p>Riverdale, the Bronx: a residential campus with Hudson River views and direct access to Manhattan internships, culture, and airports.</p>
+      </div>
+      <div class="honor-card reveal">
+        <span class="honor-icon">FILM</span>
+        <h4>Data-Driven Development</h4>
+        <p>Recruiting conversations are backed by film, role projection, training habits, and measurable development goals.</p>
+      </div>
+      <div class="honor-card reveal">
+        <span class="honor-icon">GPA</span>
+        <h4>Academics First</h4>
+        <p>The head coach also serves as Assistant AD for Academics, so classroom planning is built into the soccer experience.</p>
+      </div>
+      <div class="honor-card reveal">
+        <span class="honor-icon">INTL</span>
+        <h4>Truly Global Roster</h4>
+        <p>A roster built from New York, the wider U.S., and international pathways gives recruits a serious daily training environment.</p>
+      </div>
+      <div class="honor-card reveal">
+        <span class="honor-icon">PRO</span>
+        <h4>Pro Pipelines</h4>
+        <p>Staff backgrounds include club, academy, college, and scouting networks that help prospects understand their next level.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FACILITIES ===== -->
+<section class="facilities" id="facilities">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">The Setup</div>
+      <h2 class="section-title">Train like a <span class="accent">pro.</span> Live in <span class="accent">NYC.</span></h2>
+      <p class="section-intro">Your recruiting visit should show the full setup: Marillac Field on the Hudson, daily access to the athletics staff, position-specific work, and a campus that keeps soccer, academics, and New York City within reach.</p>
+    </div>
+    <div class="facility-grid">
+      <div class="facility-card large reveal">
+        <img src="https://umsvathletics.com/images/2016/12/14/Cuppek_Photography_590.jpg" alt="Athletic Field at Marillac overlooking the Hudson River" />
+        <div class="facility-overlay">
+          <div class="facility-tag">Home Pitch</div>
+          <div class="facility-title">Marillac Field</div>
+          <p class="facility-desc">Turf surface, stadium lights, press box, video scoreboard, and Hudson River views. This is the field prospects remember after a visit.</p>
+          <a class="facility-link" href="https://umsvathletics.com/facilities/athletic-field-at-marillac/25" target="_blank">Facility page</a>
+        </div>
+      </div>
+      <div class="facility-card reveal">
+        <img src="https://umsvathletics.com/images/2025/10/26/DSC08091.JPG" alt="UMSV men's soccer players competing at Marillac Field" />
+        <div class="facility-overlay">
+          <div class="facility-tag">Strength & Conditioning</div>
+          <div class="facility-title">Match-Fit Training</div>
+          <p class="facility-desc">Training is built around the demands of the match: repeat sprints, duels, pressing, recovery runs, and roles that show up on game day.</p>
+          <a class="facility-link" href="https://umsvathletics.com/sports/mens-soccer/archives" target="_blank">See match recaps</a>
+        </div>
+      </div>
+      <div class="facility-card reveal">
+        <img src="assets/instagram/goalkeeper-clinic.jpg" alt="UMSV soccer goalkeeper clinic with Riverdale Soccer Club" />
+        <div class="facility-overlay">
+          <div class="facility-tag">Position Groups</div>
+          <div class="facility-title">Goalkeeper & Community Work</div>
+          <p class="facility-desc">Keeper coaching, defensive details, and staff involvement in the local Riverdale soccer community.</p>
+          <a class="facility-link" href="https://umsvathletics.com/sports/mens-soccer/coaches" target="_blank">Meet the staff</a>
+        </div>
+      </div>
+      <div class="facility-card reveal">
+        <img src="assets/instagram/coach-andrew-graduation.jpg" alt="UMSV men's soccer staff culture post for Coach Andrew" />
+        <div class="facility-overlay">
+          <div class="facility-tag">Team Culture</div>
+          <div class="facility-title">Your Group, Every Day</div>
+          <p class="facility-desc">A close locker room and staff environment where domestic and international players are held to the same daily standard.</p>
+          <a class="facility-link" href="https://www.instagram.com/umsv.msoccer/" target="_blank">@umsv.msoccer</a>
+        </div>
+      </div>
+      <div class="facility-card reveal">
+        <img src="https://umsvathletics.com/images/2016/12/14/image_029.JPG" alt="Peter Jay Sharp Center on the UMSV Riverdale campus" />
+        <div class="facility-overlay">
+          <div class="facility-tag">Riverdale, NY</div>
+          <div class="facility-title">Sharp Center Base</div>
+          <p class="facility-desc">The athletics home base on campus: offices, training services, indoor courts, fitness access, and daily team operations.</p>
+          <a class="facility-link" href="https://umsvathletics.com/facilities/peter-jay-sharp-center/1" target="_blank">Facility page</a>
+        </div>
+      </div>
+      <div class="facility-card large reveal">
+        <img src="https://umsvathletics.com/images/2017/12/4/23899578797_5b5d5f923c_z.jpg" alt="UMSV team gathering inside the Peter Jay Sharp Center" />
+        <div class="facility-overlay">
+          <div class="facility-tag">50,000 sq ft</div>
+          <div class="facility-title">Peter Jay Sharp Athletic & Recreation Center</div>
+          <p class="facility-desc">Opened in 2009, the Sharp Center is home to the indoor courts, fitness center, athletic offices, athletic training services, and team spaces.</p>
+          <a class="facility-link" href="https://umsvathletics.com/facilities/peter-jay-sharp-center/1" target="_blank">Facility page</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COACHES ===== -->
+<section class="coaches" id="coaches">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">The Staff</div>
+      <h2 class="section-title">Coaching that <span class="accent">develops players.</span></h2>
+      <p class="section-intro">Eight staff members. D-I, D-III, and youth-club experience. A head coach named to United Soccer Coaches' "30 Under 30." This is who you'll work with every day.</p>
+    </div>
+
+    <!-- HEAD COACH FEATURE -->
+    <div class="head-coach-feature reveal">
+      <div class="head-coach-img">
+        <img src="https://umsvathletics.com/images/2025/8/21/MSV130-0101.JPG" alt="Head Coach Max Watson" style="width:100%; height:100%; object-fit:cover; object-position:center 18%; background:#dfe6ee;" />
+      </div>
+      <div class="head-coach-content">
+        <span class="head-coach-badge">Head Coach</span>
+        <h3>Max Watson</h3>
+        <div class="head-coach-title">Head Coach · Assistant AD for Academics</div>
+        <p class="head-coach-bio">Manhattan-born, named UMSV's head coach on February 1, 2025 — and led the Dolphins to a program-record season in his first year. Previously the head coach at SUNY Maritime, with prior stops at VMI, Mary Washington, Stafford SC and Downtown United. Played his college soccer at Franklin & Marshall, winning the Centennial Conference championship in 2013. Active scout with DC United Academy.</p>
+        <div class="head-coach-creds">
+          <span>United Soccer Coaches "30 Under 30" (2022)</span>
+          <span>USSF "B" License</span>
+          <span>NSCAA Advanced National Diploma</span>
+          <span>MBA — Mary Washington</span>
+          <span>DC United Academy Scout</span>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="mailto:maxwell.watson@umsv.edu">Email Coach Watson</a>
+          <a class="btn btn-secondary" href="https://umsvathletics.com/sports/mens-soccer/roster/coaches/max-watson/1843" target="_blank" style="border-color: rgba(255,255,255,0.4);">Official Bio</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAFF GRID -->
+    <div class="coach-grid">
+      <div class="coach-card reveal">
+        <div class="coach-photo"><img src="https://umsvathletics.com/images/2025/8/21/MSV130-0102.JPG" alt="Andrew Laurenzano" /></div>
+        <div class="coach-info">
+          <div class="coach-role">Assistant Coach</div>
+          <h3 class="coach-name">Andrew Laurenzano</h3>
+          <p class="coach-bio">Recruiting Coordinator. The first staff member most prospects meet — Andrew runs the recruiting pipeline.</p>
+          <div class="coach-contact">
+            <a href="mailto:andrew.laurenzano@umsv.edu">Email</a>
+            <a href="https://umsvathletics.com/staff-directory/andrew-laurenzano/444" target="_blank">Bio</a>
+            <a href="https://www.frontrush.com/FR_Web_App/Player/PlayerSubmit.aspx?sid=MjA4MTY=-cSfZo1zpIoU=&ptype=recruit" target="_blank">Recruit Form</a>
+          </div>
+        </div>
+      </div>
+      <div class="coach-card reveal">
+        <div class="coach-photo"><img src="https://umsvathletics.com/images/2025/8/21/MSV130-0104.JPG" alt="Giovanni Garufi" /></div>
+        <div class="coach-info">
+          <div class="coach-role">Assistant Coach · Goalkeepers</div>
+          <h3 class="coach-name">Giovanni Garufi</h3>
+          <p class="coach-bio">UMSV alum and former Dolphins goalkeeper back with the program to train the goalkeeper unit.</p>
+          <div class="coach-contact">
+            <a href="https://umsvathletics.com/staff-directory/giovanni-garufi/450" target="_blank">Bio</a>
+            <a href="https://umsvathletics.com/sports/mens-soccer/roster/giovanni-garufi/5567" target="_blank">Player Career</a>
+          </div>
+        </div>
+      </div>
+      <div class="coach-card reveal">
+        <div class="coach-photo staff-action official-missing"><img src="https://umsvathletics.com/images/2025/9/30/DSC00516.JPG" alt="Goalkeeper-focused match action representing Ken Kurtz's coaching group" /></div>
+        <div class="coach-info">
+          <div class="coach-role">Assistant Coach · Goalkeepers</div>
+          <h3 class="coach-name">Ken Kurtz</h3>
+          <p class="coach-bio">Former University of Mary Washington captain, three-time CAC champion, and USL Championship goalkeeper with Loudoun United and Hartford Athletic.</p>
+          <div class="coach-contact">
+            <a href="mailto:kenneth.kurtz@umsv.edu">Email</a>
+            <a href="https://umsvathletics.com/sports/mens-soccer/roster/coaches/ken-kurtz/1846" target="_blank">Bio</a>
+          </div>
+          <p class="coach-proof">Official UMSV roster lists a template image, so this card uses goalkeeper action tied to his role.</p>
+        </div>
+      </div>
+      <div class="coach-card reveal">
+        <div class="coach-photo staff-action official-missing"><img src="https://umsvathletics.com/images/2025/10/4/ff40750796738235369b76ef14d685a2.jpeg" alt="Technical field-player action representing Dylan Inguardi's coaching work" /></div>
+        <div class="coach-info">
+          <div class="coach-role">Assistant Coach</div>
+          <h3 class="coach-name">Dylan Inguardi</h3>
+          <p class="coach-bio">Stevens Institute of Technology alum from a 59-14-12 playing career with three conference titles, three NCAA Tournament trips, and a 2021-22 Final Four team.</p>
+          <div class="coach-contact">
+            <a href="https://umsvathletics.com/staff-directory/dylan-inguardi/447" target="_blank">Bio</a>
+          </div>
+          <p class="coach-proof">Official UMSV roster lists a template image, so this card uses field-player action tied to his player-development role.</p>
+        </div>
+      </div>
+      <div class="coach-card reveal">
+        <div class="coach-photo staff-action official-missing"><img src="https://umsvathletics.com/images/2025/10/8/IMG_3359.jpeg" alt="UMSV field-player development moment representing Sean Scott's coaching work" /></div>
+        <div class="coach-info">
+          <div class="coach-role">Assistant Coach</div>
+          <h3 class="coach-name">Sean Scott</h3>
+          <p class="coach-bio">College coaching experience at SUNY Maritime, Smith and Roger Williams, plus USC goalkeeper diplomas and a Master's in Exercise and Sports Studies.</p>
+          <div class="coach-contact">
+            <a href="https://umsvathletics.com/sports/mens-soccer/roster/coaches/sean-scott/1848" target="_blank">Bio</a>
+          </div>
+          <p class="coach-proof">Official UMSV roster lists a template image, so this card uses development-focused match imagery.</p>
+        </div>
+      </div>
+      <div class="coach-card reveal">
+        <div class="coach-photo staff-action official-missing"><img src="https://umsvathletics.com/images/2025/10/22/DSC02168.JPG" alt="Practice and match operations action representing Jared Bomba's staff role" /></div>
+        <div class="coach-info">
+          <div class="coach-role">Assistant Coach</div>
+          <h3 class="coach-name">Jared Bomba</h3>
+          <p class="coach-bio">Franklin & Marshall alum from a 55-17-8 four-year run, Centennial champion, All-Region and All-Conference honoree, with SUNY Maritime and F&M coaching experience.</p>
+          <div class="coach-contact">
+            <a href="https://umsvathletics.com/staff-directory/jared-bomba/449" target="_blank">Bio</a>
+          </div>
+          <p class="coach-proof">Official UMSV roster lists a template image, so this card uses attacking action tied to his field-player work.</p>
+        </div>
+      </div>
+      <div class="coach-card reveal">
+        <div class="coach-photo"><img src="https://umsvathletics.com/images/2025/8/21/MSV130-0098.JPG" alt="Derrick Holley" /></div>
+        <div class="coach-info">
+          <div class="coach-role">Team Manager</div>
+          <h3 class="coach-name">Derrick Holley</h3>
+          <p class="coach-bio">Team manager. Logistics, gear, travel — the engine room of the program.</p>
+          <div class="coach-contact">
+            <a href="https://umsvathletics.com/sports/mens-soccer/roster/staff/derrick-holley/1" target="_blank">Bio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 40px;">
+      <a class="btn btn-primary" href="https://umsvathletics.com/sports/mens-soccer/coaches" target="_blank">Full Staff Directory</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROSTER ===== -->
+<section class="roster" id="roster">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Meet the Team</div>
+      <h2 class="section-title">32 players. <span class="accent">9 countries.</span></h2>
+      <p class="section-intro">A short roster preview that shows the mix of positions, classes, and hometowns. The full official roster is one click away.</p>
+    </div>
+    <div class="roster-filters">
+      <button class="filter-btn active" data-filter="all">Featured</button>
+      <button class="filter-btn" data-filter="GK">Goalkeepers</button>
+      <button class="filter-btn" data-filter="D">Defenders</button>
+      <button class="filter-btn" data-filter="M">Midfielders</button>
+      <button class="filter-btn" data-filter="F">Forwards</button>
+    </div>
+    <p class="roster-note" id="rosterNote">Showing a short preview so prospects can scan the roster without scrolling through every player.</p>
+    <div class="roster-grid" id="rosterGrid"></div>
+    <div style="text-align:center; margin-top: 36px;">
+      <a class="btn btn-primary" href="https://umsvathletics.com/sports/mens-soccer/roster" target="_blank">Full Roster on UMSVAthletics</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEDIA ===== -->
+<section class="media-section" id="media">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow" style="color: var(--gold);">Game Day</div>
+      <h2 class="section-title" style="color: white;">Watch a men's soccer <span class="accent">match.</span></h2>
+      <p class="section-intro" style="color: rgba(255,255,255,0.8);">Watch the field, tempo, and match-day environment before you visit. The official stream and recap links help families and club coaches evaluate the program from home.</p>
+    </div>
+    <div class="media-grid">
+      <a class="video-card reveal" href="https://umsvathletics.com/sports/2021/9/7/cmsv-athletics-live-stream?path=ac" target="_blank">
+        <div class="video-thumb" style="background-image: linear-gradient(rgba(0,16,42,0.28), rgba(0,16,42,0.68)), url('https://umsvathletics.com/images/2016/12/14/Cuppek_Photography_590.jpg');"></div>
+        <div class="video-overlay">
+          <div></div>
+          <div class="play-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <div class="video-meta">
+            <span class="tag">Men's Soccer Stream</span>
+            <h4>Official UMSV live broadcast and match replay page</h4>
+          </div>
+        </div>
+      </a>
+      <div class="video-grid-small">
+        <a class="video-card small reveal" href="https://www.instagram.com/umsv.msoccer/" target="_blank">
+          <div class="video-thumb staff-feed" style="background-image: linear-gradient(rgba(0,16,42,0.24), rgba(0,16,42,0.68)), url('assets/instagram/coach-andrew-graduation.jpg');"></div>
+          <div class="video-overlay">
+            <div></div>
+            <div class="play-btn">SOC</div>
+            <div class="video-meta">
+              <span class="tag">@umsv.msoccer</span>
+              <h4>Follow the program feed</h4>
+            </div>
+          </div>
+        </a>
+        <a class="video-card small reveal" href="https://umsvathletics.com/sports/mens-soccer/archives" target="_blank">
+          <div class="video-thumb" style="background-image: linear-gradient(rgba(0,16,42,0.32), rgba(0,16,42,0.72)), url('https://umsvathletics.com/images/2025/11/6/UMSV_MSOC_Nov5_01_8uEQd.JPG');"></div>
+          <div class="video-overlay">
+            <div></div>
+            <div class="play-btn">NEWS</div>
+            <div class="video-meta">
+              <span class="tag">Latest News</span>
+              <h4>Match recaps, honors, and official program updates</h4>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACADEMICS / CAMPUS ===== -->
+<section class="academics">
+  <div class="container">
+    <div class="academics-grid">
+      <div class="reveal">
+        <div class="section-eyebrow">Academic Fit</div>
+        <h2 class="section-title">A recruitable degree path in <span class="accent">New York City.</span></h2>
+        <p style="font-size: 1.05rem; color: #4a5568;">UMSV gives recruits a residential campus on the Hudson with access to Manhattan internships, alumni networks, and career exposure. The goal is not just to make the roster; it is to leave with a degree, a network, and a four-year plan that makes sense for your family.</p>
+        <div class="acad-features">
+          <div class="acad-item">
+            <div class="acad-icon">ADV</div>
+            <div>
+              <h4>Advising Connected to Athletics</h4>
+              <p>The head coach also serves as Assistant AD for Academics, so academic planning, eligibility, and progress checks are part of the team structure.</p>
+            </div>
+          </div>
+          <div class="acad-item">
+            <div class="acad-icon">D3</div>
+            <div>
+              <h4>NCAA Division III Model</h4>
+              <p>No athletic scholarships, but a real balance of high-level soccer, academics, campus life, and merit-based financial-aid conversations.</p>
+            </div>
+          </div>
+          <div class="acad-item">
+            <div class="acad-icon">AID</div>
+            <div>
+              <h4>Family Financial Planning</h4>
+              <p>Recruiting should include the cost conversation early: admissions, merit aid, need-based aid, and what your family needs to compare options.</p>
+            </div>
+          </div>
+          <div class="acad-item">
+            <div class="acad-icon">NYC</div>
+            <div>
+              <h4>Career Access Beyond Campus</h4>
+              <p>Riverdale keeps you in a close college environment while Manhattan puts internships, graduate pathways, and professional networks nearby.</p>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top: 32px;">
+          <a class="btn btn-primary" href="https://mountsaintvincent.edu/" target="_blank">Visit UMSV.edu</a>
+          <a class="btn btn-secondary" style="background:white; color:var(--navy); border:2px solid var(--navy);" href="https://umsvathletics.com/sports/2016/1/11/GEN_0111162000.aspx" target="_blank">Why Division III?</a>
+        </div>
+      </div>
+      <div class="campus-img reveal">
+        <div class="campus-img-content">
+          <h3>Classroom Standard</h3>
+          <p>Academic honors are part of the recruiting pitch, not a footnote.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RECRUITING TIMELINE ===== -->
+<section class="recruiting-timeline" id="recruiting">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Your Path to UMSV</div>
+      <h2 class="section-title">The recruiting <span class="accent">timeline.</span></h2>
+      <p class="section-intro">A clean recruiting path for players who want to be evaluated seriously: profile, film, live event, visit, application.</p>
+    </div>
+    <div class="rt-grid">
+      <div class="rt-step reveal">
+        <div class="rt-num">01</div>
+        <div class="month">Right Now</div>
+        <h4>Submit Your Profile</h4>
+        <p>Fill out the FrontRush recruit form with your position, grad year, club, schedule, film, transcript context, and contact details.</p>
+        <div style="margin-top: 14px;"><a href="https://www.frontrush.com/FR_Web_App/Player/PlayerSubmit.aspx?sid=MjA4MTY=-cSfZo1zpIoU=&ptype=recruit" target="_blank" style="color: var(--navy); font-weight: 700; font-size: 0.85rem; text-decoration: underline;">Open Form</a></div>
+      </div>
+      <div class="rt-step camp-step reveal">
+        <div class="rt-num">02</div>
+        <div class="month">2–3 Weeks</div>
+        <h4>Send Highlight Film</h4>
+        <p>Send recent match clips that show decision-making, athletic profile, defending/pressing habits, and your clearest role on the field.</p>
+      </div>
+      <div class="rt-step reveal">
+        <div class="rt-num">03</div>
+        <div class="month">Summer</div>
+        <h4>Attend a Camp</h4>
+        <p>Camps and ID events give the staff a live read on your level, coachability, and fit with the way UMSV wants to play.</p>
+        <div style="margin-top: 14px;"><a href="https://www.dolphinssoccercamps.com/" target="_blank" style="color: var(--navy); font-weight: 700; font-size: 0.85rem; text-decoration: underline;">Camp Info</a></div>
+      </div>
+      <div class="rt-step reveal">
+        <div class="rt-num">04</div>
+        <div class="month">Fall / Winter</div>
+        <h4>Visit Campus</h4>
+        <p>See Marillac Field, the Sharp Center, athletics support, residence life, and admissions in one visit so your family can compare UMSV properly.</p>
+      </div>
+      <div class="rt-step reveal">
+        <div class="rt-num">05</div>
+        <div class="month">Apply</div>
+        <h4>Apply to UMSV</h4>
+        <p>Apply through the Mount's admissions portal once the soccer fit, academic fit, and financial conversation are aligned.</p>
+        <div style="margin-top: 14px;"><a href="https://mountsaintvincent.edu/" target="_blank" style="color: var(--navy); font-weight: 700; font-size: 0.85rem; text-decoration: underline;">UMSV Admissions</a></div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 50px;">
+      <a class="btn btn-primary" href="https://umsvathletics.com/sb_output.aspx?form=13" target="_blank">Become a UMSV Athlete (General Form)</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BIG CTA ===== -->
+<section class="big-cta">
+  <div class="big-cta-inner">
+    <h2>Ready to be a Dolphin?</h2>
+    <p>Send the staff the information they need to evaluate your fit: position, club schedule, film, academics, and contact details.</p>
+    <a class="btn btn-primary" href="https://www.frontrush.com/FR_Web_App/Player/PlayerSubmit.aspx?sid=MjA4MTY=-cSfZo1zpIoU=&ptype=recruit" target="_blank">Start Your Recruit Form</a>
+    <p style="margin-top: 28px; font-size: 0.85rem; color: rgba(0,16,42,0.7);">Or email Coach Watson directly: <a href="mailto:maxwell.watson@umsv.edu" style="color: var(--navy-dark); text-decoration: underline; font-weight: 700;">maxwell.watson@umsv.edu</a> · 718-405-3789</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/cmsvathletics.com/images/responsive/umsv_logo.png" alt="UMSV Dolphins" onerror="this.style.display='none'" />
+      <p>University of Mount Saint Vincent Men's Soccer · NCAA Division III · Skyline Conference · Riverdale, NY</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/umsv.msoccer/" target="_blank" aria-label="Instagram">IG</a>
+        <a href="https://umsvathletics.com/sports/mens-soccer" target="_blank" aria-label="Official site">MS</a>
+        <a href="mailto:maxwell.watson@umsv.edu" aria-label="Email">EM</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Program</h5>
+      <ul>
+        <li><a href="https://umsvathletics.com/sports/mens-soccer/coaches" target="_blank">Coaches</a></li>
+        <li><a href="https://umsvathletics.com/sports/mens-soccer/roster" target="_blank">Roster</a></li>
+        <li><a href="https://umsvathletics.com/sports/mens-soccer/schedule" target="_blank">Schedule</a></li>
+        <li><a href="https://umsvathletics.com/sports/mens-soccer/stats" target="_blank">Statistics</a></li>
+        <li><a href="https://umsvathletics.com/sports/mens-soccer/archives" target="_blank">News & Recaps</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Recruiting</h5>
+      <ul>
+        <li><a href="https://www.frontrush.com/FR_Web_App/Player/PlayerSubmit.aspx?sid=MjA4MTY=-cSfZo1zpIoU=&ptype=recruit" target="_blank">Recruit Me Form</a></li>
+        <li><a href="https://umsvathletics.com/sb_output.aspx?form=13" target="_blank">Become a UMSV Athlete</a></li>
+        <li><a href="https://www.dolphinssoccercamps.com/" target="_blank">Dolphins Soccer Camps</a></li>
+        <li><a href="https://umsvathletics.com/sports/2025/4/15/map-and-directions.aspx" target="_blank">Directions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>The Mount</h5>
+      <ul>
+        <li><a href="https://mountsaintvincent.edu/" target="_blank">UMSV.edu</a></li>
+        <li><a href="https://umsvathletics.com/" target="_blank">UMSV Athletics</a></li>
+        <li><a href="http://www.skylineconference.org/" target="_blank">Skyline Conference</a></li>
+        <li><a href="http://www.ncaa.org/d3" target="_blank">NCAA Division III</a></li>
+        <li><a href="https://umsvathletics.com/sports/2021/9/7/cmsv-athletics-live-stream?path=ac" target="_blank">Men's Soccer Stream</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© University of Mount Saint Vincent Dolphins Men's Soccer · Recruiting Page</span>
+    <span>Go Dolphins</span>
+  </div>
+</footer>
+
+<a class="floating-cta" href="https://www.frontrush.com/FR_Web_App/Player/PlayerSubmit.aspx?sid=MjA4MTY=-cSfZo1zpIoU=&ptype=recruit" target="_blank">
+  <span class="dot"></span> Recruit Me
+</a>
+
+<script>
+  // ===== ROSTER DATA =====
+  const ROSTER = [
+    {n:0, name:"Samuel Reine", pos:"GK", year:"So.", ht:"6'5\"", hometown:"Hamburg, Germany", img:"MSV130-0042.JPG", slug:"samuel-reine/6517"},
+    {n:1, name:"Miguel Fierro", pos:"GK", year:"Jr.", ht:"6'3\"", hometown:"El Paso, TX", img:"MSV130-0043.JPG", slug:"miguel-fierro/6506"},
+    {n:2, name:"Kaleb Holmes", pos:"M", year:"Fr.", ht:"6'3\"", hometown:"Aberdeen, MD", img:"MSV130-0045.JPG", slug:"kaleb-holmes/6526"},
+    {n:5, name:"Trevor Pegg", pos:"D", year:"Jr.", ht:"6'0\"", hometown:"Darien, CT", img:"MSV130-0049.JPG", slug:"trevor-pegg/6516"},
+    {n:6, name:"Joel Garcia", pos:"M", year:"Sr.", ht:"5'3\"", hometown:"Cape Coral, FL", img:"MSV130-0050.JPG", slug:"joel-garcia/6507"},
+    {n:7, name:"Jenluis Henriquez", pos:"FM", year:"Jr.", ht:"5'11\"", hometown:"Santo Domingo, DR", img:"MSV130-0052.JPG", slug:"jenluis-henriquez/6510"},
+    {n:8, name:"Marti Senyer", pos:"M", year:"So.", ht:"5'11\"", hometown:"Gurb, Spain", img:"MSV130-0058.JPG", slug:"marti-senyer/6519"},
+    {n:9, name:"Oscar Billman", pos:"MF", year:"Sr.", ht:"6'1\"", hometown:"Stockholm, Sweden", img:"MSV130-0053.JPG", slug:"oscar-billman/6499"},
+    {n:10, name:"Sebastian Ciurlizza", pos:"MF", year:"Jr.", ht:"5'7\"", hometown:"Trumbull, CT", img:"MSV130-0055.JPG", slug:"sebastian-andres-ciurlizza/6498"},
+    {n:11, name:"Javier Trujillo", pos:"F", year:"So.", ht:"5'10\"", hometown:"Rio Rancho, NM", img:"MSOC_Headshots_MSV130-0057.JPG", slug:"javier-trujillo/6523"},
+    {n:12, name:"David Marquez", pos:"M", year:"So.", ht:"5'6\"", hometown:"Stuart, FL", img:"MSV130-0058.JPG", slug:"david-marquez/6515"},
+    {n:13, name:"Anthony Rochester", pos:"D", year:"Gr.", ht:"6'0\"", hometown:"Jamaica", img:"MSV130-0060.JPG", slug:"anthony-rochester/6518"},
+    {n:14, name:"John Brienza", pos:"D", year:"So.", ht:"5'10\"", hometown:"Queens, NY", img:"MSV130-0062.JPG", slug:"john-brienza/6500"},
+    {n:17, name:"Jose Gonzalez", pos:"M", year:"So.", ht:"6'0\"", hometown:"New York, NY", img:"MSV130-0066.JPG", slug:"jose-gonzalez/6527"},
+    {n:20, name:"Maxuel Buonaga", pos:"D", year:"Sr.", ht:"5'8\"", hometown:"New Haven, CT", img:"MSV130-0068.JPG", slug:"maxuel-buonaga/6501"},
+    {n:21, name:"Kevin Feijo", pos:"M", year:"Sr.", ht:"5'3\"", hometown:"Yonkers, NY", img:"MSV130-0070.JPG", slug:"kevin-feijo/6504"},
+    {n:22, name:"Luka Gelevski", pos:"F", year:"Sr.", ht:"5'11\"", hometown:"Suffolk, UK", img:"MSV130-0072.JPG", slug:"luka-gelevski/6508"},
+    {n:23, name:"Barry Jermaine Johnson", pos:"D", year:"Jr.", ht:"5'8\"", hometown:"Bronx, NY", img:"MSV130-0074.JPG", slug:"barry-jermaine-johnson/6513"},
+    {n:27, name:"Joseph Fernandes", pos:"DM", year:"Sr.", ht:"6'3\"", hometown:"Yonkers, NY", img:"MSV130-0075.JPG", slug:"joseph-fernandes/6505"},
+    {n:28, name:"Sean Doyle", pos:"D", year:"So.", ht:"6'1\"", hometown:"Rutherford, NJ", img:"MSV130-0075.JPG", slug:"sean-doyle/6503"},
+    {n:29, name:"Manuel Vidal", pos:"F", year:"So.", ht:"6'1\"", hometown:"Valencia, Spain", img:"MSV130-0077.JPG", slug:"manuel-vidal/6524"},
+    {n:30, name:"Edoardo Wicht", pos:"M", year:"So.", ht:"5'8\"", hometown:"Lugano, Switzerland", img:"MSV130-0079.JPG", slug:"edoardo-wicht/6525"},
+    {n:32, name:"Arav Kumar", pos:"M", year:"Sr.", ht:"5'11\"", hometown:"Toronto, Canada", img:"MSV130-0081.JPG", slug:"arav-kumar/6514"},
+    {n:33, name:"William Sornin", pos:"F", year:"So.", ht:"6'1\"", hometown:"Brussels, Belgium", img:"MSV130-0082.JPG", slug:"william-sornin/6520"},
+    {n:35, name:"Dom Trapani", pos:"M", year:"So.", ht:"5'10\"", hometown:"Long Island, NY", img:"MSV130-0084.JPG", slug:"dom-trapani/6522"},
+    {n:37, name:"David Pulido", pos:"M", year:"So.", ht:"5'4\"", hometown:"New Rochelle, NY", img:"MSV130-0086.JPG", slug:"david-pulido/6528"},
+    {n:38, name:"Jacob Greiffenberger", pos:"D", year:"So.", ht:"5'11\"", hometown:"Augsburg, Germany", img:"MSV130-0088.JPG", slug:"jacob-greiffenberger/6509"},
+    {n:39, name:"Justin Moyada", pos:"D", year:"So.", ht:"5'11\"", hometown:"East Harlem, NY", img:"MSV130-0090.JPG", slug:"justin-moyada/6529"},
+    {n:40, name:"Alinoti Jacques", pos:"M", year:"Jr.", ht:"6'1\"", hometown:"New Haven, CT", img:"MSV130-0092.JPG", slug:"alinoti-jacques/6511"},
+    {n:41, name:"Emil Jensen", pos:"F", year:"So.", ht:"6'2\"", hometown:"Graestrop, Sweden", img:"MSV130-0093.JPG", slug:"emil-jensen/6512"},
+    {n:44, name:"Brandon Brad Leon", pos:"F", year:"So.", ht:"5'9\"", hometown:"New York, NY", img:"MSV130-0094.JPG", slug:"brandon-brad-leon/6530"},
+    {n:99, name:"Joey Wiant", pos:"GK", year:"Fr.", ht:"6'2\"", hometown:"Aldie, VA", img:"MSV130-0096.JPG", slug:"joey-wiant/6531"}
+  ];
+
+  function renderRoster(filter='all') {
+    const grid = document.getElementById('rosterGrid');
+    const note = document.getElementById('rosterNote');
+    const filtered = filter === 'all' ? ROSTER : ROSTER.filter(p => {
+      if (filter === 'F') return p.pos.includes('F');
+      if (filter === 'D') return p.pos === 'D' || p.pos === 'DM';
+      if (filter === 'M') return p.pos === 'M' || p.pos === 'MF' || p.pos === 'FM' || p.pos === 'DM';
+      if (filter === 'GK') return p.pos === 'GK';
+      return true;
+    });
+    const visible = filtered.slice(0, 10);
+    if (note) {
+      note.textContent = filter === 'all'
+        ? 'Showing 10 featured players from the current roster preview. Use the official roster link for every player.'
+        : `Showing ${visible.length} of ${filtered.length} ${filter} roster matches. Use the official roster link for the full list.`;
+    }
+    grid.innerHTML = visible.map(p => `
+      <a class="player-card" href="https://umsvathletics.com/sports/mens-soccer/roster/${p.slug}" target="_blank">
+        <div class="player-photo"><img src="https://umsvathletics.com/images/2025/8/21/${p.img}" alt="${p.name}" /></div>
+        <div class="player-body">
+          <div class="player-num">#${p.n}</div>
+          <div class="player-name">${p.name}</div>
+          <div class="player-meta">${p.year} · ${p.ht}</div>
+          <div class="player-meta" style="margin-top:2px;">${p.hometown}</div>
+          <span class="player-pos ${p.pos}">${p.pos}</span>
+        </div>
+      </a>
+    `).join('');
+  }
+  renderRoster();
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderRoster(btn.dataset.filter);
+    });
+  });
+
+  // ===== NAV SCROLL =====
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ===== REVEAL ON SCROLL =====
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ===== STAT COUNTERS =====
+  const statObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target.querySelector('.stat-num');
+        if (el && !el.dataset.done) {
+          el.dataset.done = '1';
+          const target = parseInt(el.dataset.target, 10);
+          let current = 0;
+          const step = Math.max(1, Math.ceil(target / 40));
+          const tick = () => {
+            current += step;
+            if (current >= target) { el.textContent = target; return; }
+            el.textContent = current;
+            requestAnimationFrame(tick);
+          };
+          tick();
+        }
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.stat').forEach(el => statObs.observe(el));
+
+  // ===== MENU TOGGLE (mobile) =====
+  document.querySelector('.menu-toggle')?.addEventListener('click', () => {
+    const links = document.querySelector('.nav-links');
+    links.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>
